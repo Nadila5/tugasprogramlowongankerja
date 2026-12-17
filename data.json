@@ -1,0 +1,34 @@
+[
+    {
+        "user_id": 3,
+        "lowongan_id": 5,
+        "nama": "uhuyyy",
+        "alamat": "jalan jalan",
+        "noHP": "81234",
+        "pendidikan": "D3"
+    },
+    {
+        "user_id": 3,
+        "lowongan_id": 4,
+        "nama": "hsan",
+        "alamat": "yipyip",
+        "noHP": "81234",
+        "pendidikan": "D3"
+    },
+    {
+        "user_id": 1,
+        "lowongan_id": 4,
+        "nama": "hsan",
+        "alamat": "yipyip",
+        "noHP": "81234",
+        "pendidikan": "D3"
+    },
+    {
+        "user_id": 3,
+        "lowongan_id": 2,
+        "nama": "yihu",
+        "alamat": "yapyapyap",
+        "noHP": "81234",
+        "pendidikan": "D3"
+    }
+]
