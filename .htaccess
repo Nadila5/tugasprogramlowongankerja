@@ -1,0 +1,3 @@
+<FilesMatch "^(data\.json|database\.sql)$">
+  Require all denied
+</FilesMatch>
