@@ -1,43 +1,17 @@
 <?php
 require 'config.php';
 $pesan = '';
-
 if (isset($_POST['login'])) {
-    $email = strtolower(trim($_POST['email']));
-    $password = $_POST['password'];
-
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $password === '') {
-        $pesan = 'Masukkan email dan password yang valid.';
-    } else {
-        $res = query("SELECT * FROM users WHERE email = ?", array($email));
-        $u = $res ? mysqli_fetch_assoc($res) : null;
-
-        if ($u && password_verify($password, $u['password'])) {
-            session_regenerate_id(true);
-            $_SESSION['user'] = $u;
-            header('Location: ' . ($u['role'] == 'admin' ? 'admin.php' : 'index.php'));
-            exit;
-        }
-
-        // Mode tugas: jika email belum ada, buat akun pelamar otomatis
-        if (!$u) {
-            $hash = password_hash($password, PASSWORD_DEFAULT);
-            $ins = query("INSERT INTO users (nama,email,password) VALUES (?,?,?)", array($email, $email, $hash));
-            if ($ins !== false) {
-                $resBaru = query("SELECT * FROM users WHERE email = ?", array($email));
-                $uBaru = $resBaru ? mysqli_fetch_assoc($resBaru) : null;
-                if ($uBaru && $uBaru['role'] == 'pelamar') {
-                    session_regenerate_id(true);
-                    $_SESSION['user'] = $uBaru;
-                    header('Location: index.php');
-                    exit;
-                }
-            }
-            $pesan = 'Gagal membuat akun baru.';
-        } else {
-            $pesan = 'Password salah.';
-        }
+    $u = mysqli_fetch_assoc(query("SELECT * FROM users WHERE email = ?", array($_POST['email'])));
+    if (!$u) {
+        header('Location: registrasi.php?belum=1'); exit;
     }
+    if (password_verify($_POST['password'], $u['password'])) {
+        session_regenerate_id(true);
+        $_SESSION['user'] = $u;
+        header('Location: ' . ($u['role'] == 'admin' ? 'admin.php' : 'index.php')); exit;
+    }
+    $pesan = 'Email atau password salah.';
 }
 
 $judul = 'Login';
