@@ -32,6 +32,7 @@ if (isset($_POST['daftar'])) {
 
 $judul = 'Registrasi';
 require 'header.php';
+if (isset($_GET['belum'])) { echo '<div class="alert alert-warning">Email belum terdaftar. Silakan registrasi dulu.</div>'; }
 if ($pesan !== '') {
     echo '<div class="alert alert-danger">' . e($pesan) . '</div>';
 }
